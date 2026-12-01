@@ -8,7 +8,10 @@
 </style>
 <main>
 <h1>Images</h1>
-<p>Choose a photo for your Souvenir. The new image replaces the previous one and stays after power off.</p>
+<p>The board keeps up to 10 photos. Pick a slot on the board first (Images &gt; UPDATE &gt; slot &gt; Replace), then name and send your photo here.</p>
+<div id="slot" style="background:#142236;border-radius:12px;padding:14px 16px;margin:16px 0">Checking the board...</div>
+<label for="name">Image name</label>
+<input id="name" type="text" maxlength="31" placeholder="e.g. Đà Lạt 2026" autocomplete="off">
 <label for="photo">Choose photo</label>
 <input id="photo" type="file" accept="image/*">
 <label style="margin:14px 0 0"><input id="fill" type="checkbox" checked style="width:auto;margin-right:8px">Fill the whole screen (crop edges)</label>
@@ -24,8 +27,23 @@
 'use strict';
 const photo=document.getElementById('photo'), canvas=document.getElementById('preview');
 const send=document.getElementById('send'), status=document.getElementById('status');
-const progress=document.getElementById('progress');
-let packet=null, selection=0;
+const progress=document.getElementById('progress'), nameBox=document.getElementById('name'), slot=document.getElementById('slot');
+let packet=null, selection=0, target=-1, busy=false;
+const utf8=new TextEncoder();
+// Board stores up to 31 bytes of UTF-8: cut whole characters only.
+function fitName(s){s=s.trim();while(utf8.encode(s).length>31)s=Array.from(s).slice(0,-1).join('');return s;}
+function canSend(){send.disabled=busy||!packet||target<0||!fitName(nameBox.value);}
+nameBox.addEventListener('input',()=>{const f=fitName(nameBox.value);if(f!==nameBox.value.trim())nameBox.value=f;canSend();});
+async function poll(){
+  try{
+    const d=await (await fetch('/api/images',{cache:'no-store'})).json();
+    target=d.target;
+    if(target<0){slot.innerHTML='<b style="color:#ffb454">Board is not waiting for a photo.</b><br>On the board: Images &gt; UPDATE &gt; choose a slot &gt; Replace.';}
+    else{const old=d.images[target];slot.innerHTML=`Sending to <b>slot ${target+1}</b>`+(old?` (replaces “${old.replace(/[&<>]/g,'')}”)`:' (empty)');}
+  }catch(e){target=-1;slot.textContent='Board not reachable. Stay on SOUVENIR Wi-Fi.';}
+  canSend();
+}
+poll();setInterval(poll,2000);
 function crc32(bytes){
   let crc=0xffffffff;
   for(const byte of bytes){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
@@ -101,11 +119,11 @@ function prepare(){
   if($sharp.checked&&scale<1)sharpen(pixels.data,w,h,0.6);
   packet=encodeImage(pixels.data,w,h);
   ctx.putImageData(pixels,0,0);
-  canvas.style.display='block';send.disabled=false;
-  status.textContent=`Ready: ${w} × ${h}. Tap Send to board.`;
+  canvas.style.display='block';canSend();
+  status.textContent=`Ready: ${w} × ${h}. Name it and tap Send.`;
 }
 const $fill=document.getElementById('fill'), $sharp=document.getElementById('sharp');
-$fill.onchange=$sharp.onchange=()=>{if(source){packet=null;send.disabled=true;setTimeout(prepare,0);}};
+$fill.onchange=$sharp.onchange=()=>{if(source){packet=null;canSend();setTimeout(prepare,0);}};
 photo.addEventListener('change',async()=>{
   const selected=++selection, file=photo.files[0];
   packet=null;source=null;send.disabled=true;canvas.style.display='none';progress.hidden=true;
@@ -121,21 +139,24 @@ photo.addEventListener('change',async()=>{
     if(!img.naturalWidth||!img.naturalHeight)throw new Error('Empty image');
     await img.decode().catch(()=>{});
     URL.revokeObjectURL(url);
+    if(!nameBox.value.trim())nameBox.value=fitName(file.name.replace(/\.[^.]+$/,''));
     source=img;prepare();
   }catch(error){if(selected===selection)status.textContent='Cannot open this photo. Choose JPEG or PNG.';}
 });
 send.addEventListener('click',()=>{
-  if(!packet)return;
-  send.disabled=true;photo.disabled=true;progress.hidden=false;progress.value=0;
+  const name=fitName(nameBox.value);
+  if(!packet||!name||target<0)return;
+  busy=true;send.disabled=true;photo.disabled=true;progress.hidden=false;progress.value=0;
   status.textContent='Sending...';
   const xhr=new XMLHttpRequest();xhr.open('POST','/upload');xhr.timeout=75000;
   xhr.setRequestHeader('Content-Type','application/octet-stream');
   xhr.setRequestHeader('X-Portal','1');
+  xhr.setRequestHeader('X-Image-Name',encodeURIComponent(name));
   xhr.upload.onprogress=e=>{if(e.lengthComputable){progress.value=e.loaded*100/e.total;status.textContent=progress.value>=100?'Verifying and saving...':`Sending... ${Math.floor(progress.value)}%`;}};
   xhr.onload=()=>{status.textContent=xhr.status===200?xhr.responseText:('Upload failed: '+xhr.responseText);};
   xhr.onerror=()=>{status.textContent='Connection lost. Reconnect to SOUVENIR Wi-Fi and send again.';};
   xhr.ontimeout=()=>{status.textContent='Upload timed out. Check Images on the board before retrying.';};
-  xhr.onloadend=()=>{send.disabled=false;photo.disabled=false;};
+  xhr.onloadend=()=>{busy=false;photo.disabled=false;poll();};
   xhr.send(packet);
 });
 </script>

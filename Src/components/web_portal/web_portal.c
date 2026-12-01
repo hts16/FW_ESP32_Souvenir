@@ -3,6 +3,7 @@
  * Mọi POST phải có header X-Portal: 1 (không bật CORS) để trang lạ không gửi hộ được.
  */
 #include <stdatomic.h>
+#include <stdlib.h>
 #include <string.h>
 #include "web_portal.h"
 #include "image_store.h"
@@ -18,9 +19,12 @@ extern const char wifi_end[]    asm("_binary_wifi_html_end");
 
 static httpd_handle_t s_server;
 static atomic_int     s_progress = -1;
+static atomic_int     s_target = -1;
 static uint8_t        s_buf[1024];              /* handler chạy tuần tự, để ngoài stack task */
 
 /* ------------------------------------------------------------- tiện ích */
+
+static esp_err_t send_json(httpd_req_t *req, cJSON *root);
 
 static bool trusted(httpd_req_t *req)
 {
@@ -71,10 +75,36 @@ static esp_err_t upload_fail(httpd_req_t *req, const char *status, const char *m
     return fail(req, status, msg);
 }
 
-/* Body: "IMG1", w, h (u16 LE), độ dài pixel (u32 LE), CRC32 (u32 LE), pixel RGB565 LE */
+/* Giải mã %XX (encodeURIComponent) vào dst, cắt theo ký tự UTF-8 trọn vẹn */
+static void url_decode(const char *src, char *dst, size_t cap)
+{
+    size_t n = 0;
+    while (*src && n + 1 < cap) {
+        unsigned c = (unsigned char)*src++;
+        if (c == '%' && src[0] && src[1]) {
+            char hex[3] = { src[0], src[1], 0 };
+            c = (unsigned)strtoul(hex, NULL, 16);
+            src += 2;
+        }
+        if (c >= 0x20) dst[n++] = (char)c;               /* bỏ ký tự điều khiển */
+    }
+    while (n && ((unsigned char)dst[n - 1] & 0xC0) == 0x80) n--;   /* không để dở ký tự nhiều byte */
+    if (n && ((unsigned char)dst[n - 1] & 0xC0) == 0xC0) n--;
+    dst[n] = 0;
+}
+
+/* Body: "IMG1", w, h (u16 LE), độ dài pixel (u32 LE), CRC32 (u32 LE), pixel RGB565 LE.
+ * Header X-Image-Name: tên ảnh (encodeURIComponent). Ghi vào vị trí board đang chờ. */
 static esp_err_t upload_post(httpd_req_t *req)
 {
     if (!trusted(req)) return upload_fail(req, "403 Forbidden", "Open the upload page on this board.");
+    int index = atomic_load(&s_target);
+    if (index < 0)
+        return upload_fail(req, "409 Conflict", "On the board: Images > UPDATE > pick a slot > Replace.");
+    char raw[3 * IMAGE_NAME_MAX], name[IMAGE_NAME_MAX];
+    if (httpd_req_get_hdr_value_str(req, "X-Image-Name", raw, sizeof(raw)) != ESP_OK) raw[0] = 0;
+    url_decode(raw, name, sizeof(name));
+    if (!name[0]) return upload_fail(req, "400 Bad Request", "Enter a name for the image.");
     if (req->content_len < 18 || req->content_len > 16 + IMAGE_MAX_PIXELS * 2)
         return upload_fail(req, "400 Bad Request", "Invalid image size.");
     int64_t deadline = esp_timer_get_time() + 60000000;
@@ -87,7 +117,7 @@ static esp_err_t upload_post(httpd_req_t *req)
         len != req->content_len - 16)
         return upload_fail(req, "400 Bad Request", "Invalid image format.");
     atomic_store(&s_progress, 0);
-    if (image_store_begin(w, h, crc) != ESP_OK)
+    if (image_store_begin(index, w, h, crc, name) != ESP_OK)
         return upload_fail(req, "500 Internal Server Error", "Cannot prepare image storage.");
     for (size_t got = 0; got < len;) {
         size_t n = len - got > sizeof(s_buf) ? sizeof(s_buf) : len - got;
@@ -101,8 +131,23 @@ static esp_err_t upload_post(httpd_req_t *req)
     if (image_store_finish() != ESP_OK)
         return upload_fail(req, "500 Internal Server Error", "Image verification failed. Send again.");
     atomic_store(&s_progress, 100);
+    atomic_store(&s_target, -1);
     httpd_resp_set_type(req, "text/plain");
-    return httpd_resp_sendstr(req, "Saved. The board shows it now.");
+    return httpd_resp_sendstr(req, "Saved to the board.");
+}
+
+/* Danh sách ảnh và vị trí board đang chờ nhận */
+static esp_err_t images_api_get(httpd_req_t *req)
+{
+    cJSON *root = cJSON_CreateObject();
+    int target = atomic_load(&s_target);
+    cJSON_AddNumberToObject(root, "target", target);
+    cJSON *list = cJSON_AddArrayToObject(root, "images");
+    for (int i = 0; i < IMAGE_COUNT; i++) {
+        image_record_t r;
+        cJSON_AddItemToArray(list, image_store_info(i, &r) ? cJSON_CreateString(r.name) : cJSON_CreateNull());
+    }
+    return send_json(req, root);
 }
 
 /* -------------------------------------------------------------- Wi-Fi */
@@ -231,7 +276,7 @@ esp_err_t web_portal_start(void)
     httpd_config_t cfg = HTTPD_DEFAULT_CONFIG();
     cfg.stack_size = 6144;
     cfg.max_open_sockets = 3;
-    cfg.max_uri_handlers = 8;
+    cfg.max_uri_handlers = 10;
     cfg.lru_purge_enable = true;
     cfg.recv_wait_timeout = 5;
     cfg.send_wait_timeout = 5;
@@ -241,6 +286,7 @@ esp_err_t web_portal_start(void)
     static const httpd_uri_t uris[] = {
         { .uri = "/",                 .method = HTTP_GET,  .handler = images_get },
         { .uri = "/upload",           .method = HTTP_POST, .handler = upload_post },
+        { .uri = "/api/images",       .method = HTTP_GET,  .handler = images_api_get },
         { .uri = "/wifi",             .method = HTTP_GET,  .handler = wifi_get },
         { .uri = "/api/wifi",         .method = HTTP_GET,  .handler = status_get },
         { .uri = "/api/wifi/scan",    .method = HTTP_POST, .handler = scan_post },
@@ -255,3 +301,10 @@ esp_err_t web_portal_start(void)
 
 bool web_portal_started(void)        { return s_server != NULL; }
 int  web_portal_image_progress(void) { return atomic_load(&s_progress); }
+int  web_portal_target(void)         { return atomic_load(&s_target); }
+
+void web_portal_set_target(int index)
+{
+    atomic_store(&s_target, index >= 0 && index < IMAGE_COUNT ? index : -1);
+    if (index >= 0) atomic_store(&s_progress, -1);       /* trạng thái mới cho lần nhận này */
+}

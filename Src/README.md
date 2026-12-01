@@ -54,7 +54,10 @@ idf.py -p COMx -b 115200 flash monitor
 Lần build đầu cần Internet để tải `espressif/cjson`. Vào chế độ nạp: giữ BOOT (SW4), nhấn EN (SW3), thả BOOT;
 nạp xong nhấn EN. Dùng `flash` (không chỉ `app-flash`) để cập nhật bảng phân vùng.
 
-Phân vùng (flash 4 MB): app `factory` 2 MB ở 0x10000, ảnh `images` 0x50000 ở 0x210000 (2 slot, ghi an toàn).
+Phân vùng (flash 4 MB): app `factory` 2 MB ở 0x10000; ảnh `images` 0x1B8000 (1.72 MB) ở 0x210000.
+Vùng ảnh chia 11 ô x 160 KB: 10 vị trí ảnh + 1 ô trống. Ảnh mới luôn ghi vào ô trống, kiểm tra CRC xong
+mới thay ảnh cũ cùng vị trí (mất điện giữa chừng vẫn còn ảnh cũ). Mỗi ô: header 4 KB (vị trí, tên UTF-8
+tối đa 31 byte, kích thước, CRC, sequence) + pixel RGB565. Đổi bảng phân vùng thì vùng ảnh cũ bị bỏ, cần gửi lại ảnh.
 
 ## Sử dụng
 
@@ -68,11 +71,11 @@ Bật nguồn vào thẳng **Images**. Giữ SELECT 3 s để về menu.
 | Tetris | Sang trái | Xoay (hết ván: chơi lại) | Sang phải; PREV+NEXT cùng lúc: thả rơi |
 | Brightness | Tối hơn | Về menu | Sáng hơn |
 
-- **Images**: ảnh lưu trong flash, giữ qua tắt nguồn. `UPDATE` bật Wi-Fi `SOUVENIR` (mật khẩu `12345678`) và
-  hiện 2 mã QR: quét mã 1 để điện thoại vào Wi-Fi của board, mã 2 để mở `192.168.4.1`, chọn ảnh rồi gửi.
-  Điện thoại thu nhỏ ảnh chất lượng cao về đúng 240x320 (tùy chọn *Fill*: cắt cho kín màn; *Sharpen*:
-  làm nét), dither về RGB565; board hiện 1:1 toàn màn, không co giãn lại. Thanh `< Menu` / `UPDATE`
-  ẩn trên ảnh, bấm PREV/NEXT để hiện.
+- **Images**: 10 vị trí ảnh, ảnh toàn màn 1:1. Bấm nút bất kỳ để hiện thanh dưới
+  `<MENU` `PRE` `NEXT` `UPDATE` (tự ẩn sau 5 s). `UPDATE` mở danh sách 10 vị trí (ảnh nhỏ + tên, trống là
+  `<NULL>`) và `< Back`. Chọn vị trí → hộp `Cancel` (mặc định) / `Replace` / `Delete`; vị trí trống:
+  `Cancel` / `Add`. `Replace`/`Add` bật Wi-Fi
+  `SOUVENIR` + 2 mã QR; trên điện thoại **nhập tên ảnh** rồi gửi, ảnh ghi đúng vào vị trí đã chọn.
 - **Letter**: đọc thư theo trang. Ba nút dưới màn `<MENU` / `PRE` / `NEXT`:
   PREV/NEXT chọn nút, SELECT để bấm. Nội dung sửa trong `main/apps/letter_content.h` (UTF-8 có dấu,
   mỗi chuỗi một trang, khoảng 9 dòng/trang).

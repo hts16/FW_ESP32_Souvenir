@@ -20,3 +20,7 @@ esp_err_t web_portal_start(void);
 bool      web_portal_started(void);
 /* -2: lần gửi ảnh gần nhất lỗi, -1: chưa gửi, 0..99: đang nhận, 100: đã lưu */
 int       web_portal_image_progress(void);
+/* Vị trí ảnh (0..IMAGE_COUNT-1) mà lần gửi tới sẽ ghi vào; -1 = không nhận ảnh.
+ * Đặt khi người dùng chọn Replace trên board; tự về -1 sau khi lưu xong. */
+void      web_portal_set_target(int index);
+int       web_portal_target(void);

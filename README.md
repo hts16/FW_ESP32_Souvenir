@@ -13,7 +13,7 @@
 
 ## Điểm nổi bật
 
-- **Khung ảnh**: ảnh toàn màn 240×320, hiển thị 1:1 không co giãn, lưu trong flash và giữ qua tắt nguồn. Gửi ảnh mới từ điện thoại, không cần app.
+- **Khung ảnh 10 vị trí**: ảnh toàn màn 240×320, hiển thị 1:1, có tên, lưu trong flash và giữ qua tắt nguồn. Chọn vị trí trên board rồi đặt tên và gửi ảnh từ điện thoại, không cần cài app. Thay hoặc xóa từng ảnh.
 - **Letter**: thư nhiều trang, chữ tiếng Việt có dấu, tự xuống dòng.
 - **Clock / Weather**: đồng hồ kim lấy giờ qua SNTP; thời tiết hiện tại, dự báo 4 ngày, mặt trời và mặt trăng (Open-Meteo, không cần API key).
 - **Tetris**: chơi bằng 3 nút.
@@ -23,10 +23,15 @@
 
 ## Giao diện
 
-| Menu | Images | Gửi ảnh (UPDATE) |
+| Menu | Images | Images + thanh nút |
 |:---:|:---:|:---:|
-| <img src="Docs/screenshots/menu.png" width="240"> | <img src="Docs/screenshots/images.png" width="240"> | <img src="Docs/screenshots/images_update.png" width="240"> |
-| Lưới 2×4, giờ, sóng Wi-Fi, pin | Ảnh toàn màn; bấm PREV/NEXT để hiện thanh nút | QR 1: vào Wi-Fi `SOUVENIR` · QR 2: mở trang gửi ảnh |
+| <img src="Docs/screenshots/menu.png" width="240"> | <img src="Docs/screenshots/images.png" width="240"> | <img src="Docs/screenshots/images_bar.png" width="240"> |
+| Lưới 2×4, giờ, sóng Wi-Fi, pin | Ảnh toàn màn, không viền | Bấm nút bất kỳ: hiện `<MENU` `PRE` `NEXT` `UPDATE`, tự ẩn sau 5 s |
+
+| UPDATE: 10 vị trí | Cancel / Replace / Delete | Nhận ảnh (Replace) |
+|:---:|:---:|:---:|
+| <img src="Docs/screenshots/images_list.png" width="240"> | <img src="Docs/screenshots/images_popup.png" width="240"> | <img src="Docs/screenshots/images_update.png" width="240"> |
+| Ảnh nhỏ + tên, vị trí trống là `<NULL>` | Mặc định Cancel; Delete làm vị trí về `<NULL>`; vị trí trống chỉ có Cancel / Add | QR 1: vào Wi-Fi `SOUVENIR` · QR 2: mở trang gửi ảnh |
 
 | Letter | Clock | Weather |
 |:---:|:---:|:---:|
@@ -52,6 +57,8 @@ Board có 3 nút: **BTN1 = PREV**, **BTN2 = SELECT**, **BTN3 = NEXT**.
 | Ở đâu | PREV | SELECT | NEXT |
 |---|---|---|---|
 | Menu | Ô trước | Mở ô đang chọn · giữ 3 s: ngủ sâu | Ô sau |
+| Images (xem ảnh) | Chọn nút bên trái | Bấm nút đang chọn (`PRE`/`NEXT` đổi ảnh, `UPDATE` vào danh sách) | Chọn nút bên phải |
+| Images (danh sách / hộp chọn) | Lên | Chọn | Xuống |
 | Trong app | Chọn `< Menu` / nút góc phải | Bấm nút đang chọn · giữ 3 s: về menu | như PREV |
 | Letter | Chọn nút bên trái | Bấm nút đang chọn | Chọn nút bên phải |
 | Tetris | Sang trái | Xoay (hết ván: chơi lại) | Sang phải · PREV+NEXT: thả rơi |
@@ -60,9 +67,9 @@ Board có 3 nút: **BTN1 = PREV**, **BTN2 = SELECT**, **BTN3 = NEXT**.
 
 ## Dùng với điện thoại
 
-1. Vào **Images → UPDATE** (gửi ảnh) hoặc **Wi-Fi → SETUP** (cài mạng). Board phát Wi-Fi `SOUVENIR`, mật khẩu `12345678`.
+1. **Gửi ảnh:** trên board vào **Images → UPDATE**, chọn vị trí (1–10) rồi chọn **Replace** (vị trí trống: **Add**). **Cài Wi-Fi:** vào **Wi-Fi → SETUP**. Board phát Wi-Fi `SOUVENIR`, mật khẩu `12345678`.
 2. Quét **QR 1** để điện thoại vào Wi-Fi của board, rồi quét **QR 2** để mở trang web.
-3. **Gửi ảnh** (`192.168.4.1`): chọn ảnh rồi Send. Ảnh được thu nhỏ chất lượng cao về 240×320 ngay trên điện thoại (tùy chọn *Fill* cắt cho kín màn, *Sharpen* làm nét, dither RGB565). Board hiện ảnh ngay khi lưu xong.
+3. **Gửi ảnh** (`192.168.4.1`): trang cho biết vị trí đang chờ. **Nhập tên ảnh** (bắt buộc, có dấu được, tối đa 31 byte), chọn ảnh rồi Send. Ảnh được thu nhỏ chất lượng cao về 240×320 ngay trên điện thoại (tùy chọn *Fill* cắt cho kín màn, *Sharpen* làm nét, dither RGB565). Lưu xong, board quay về danh sách.
 4. **Cài Wi-Fi** (`192.168.4.1/wifi`): quét mạng, Join, nhập mật khẩu, quên mạng cũ.
 
 ## Phần cứng
