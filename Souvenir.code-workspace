@@ -1,0 +1,9 @@
+{
+  "folders": [
+    { "name": "Firmware (Src)", "path": "Src" },
+    { "name": "Docs & Ref", "path": "." }
+  ],
+  "settings": {
+    "files.exclude": { "**/build": true }
+  }
+}

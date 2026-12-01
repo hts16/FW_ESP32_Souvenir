@@ -1,0 +1,100 @@
+Command: C:\Users\HTSang\.espressif\python_env\idf6.0_py3.11_env\Scripts\python.exe C:\esp\v6.0.3\esp-idf\tools/idf_monitor.py -p COM34 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 D:\ESP32_ws\FW_ESP32_Souvenir\Src\build\souvenir.elf D:\ESP32_ws\FW_ESP32_Souvenir\Src\build\bootloader\bootloader.elf --force-color -m 'C:\Users\HTSang\.espressif\python_env\idf6.0_py3.11_env\Scripts\python.exe' 'C:\esp\v6.0.3\esp-idf\tools\idf.py' '-p' 'COM34' '-b' '115200'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6340
+load:0x40078000,len:15884
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.0.3 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Nov 25 2026 22:54:36[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v3.1[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (35) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (42) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (49) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (69) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (75) boot: End of partition table[0m
+[0;32mI (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=08a20h ( 35360) map[0m
+[0;32mI (99) esp_image: segment 1: paddr=00018a48 vaddr=3ffb0000 size=028c8h ( 10440) load[0m
+[0;32mI (103) esp_image: segment 2: paddr=0001b318 vaddr=40080000 size=04d00h ( 19712) load[0m
+[0;32mI (112) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=0c45ch ( 50268) map[0m
+[0;32mI (130) esp_image: segment 4: paddr=0002c484 vaddr=40084d00 size=05398h ( 21400) load[0m
+[0;32mI (139) esp_image: segment 5: paddr=00031824 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (145) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (145) boot: Disabling RNG early entropy source...[0m
+[0;32mI (158) cpu_start: Multicore app[0m
+[0;32mI (166) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (166) cpu_start: Pro cpu start user code[0m
+[0;32mI (166) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (168) app_init: Application information:[0m
+[0;32mI (172) app_init: Project name:     souvenir[0m
+[0;32mI (176) app_init: App version:      1[0m
+[0;32mI (179) app_init: Compile time:     Nov 25 2026 22:54:16[0m
+[0;32mI (184) app_init: ELF file SHA256:  443302701...[0m
+[0;32mI (189) app_init: ESP-IDF:          v6.0.3[0m
+[0;32mI (192) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (196) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (200) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (204) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (211) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (216) heap_init: At 3FFB3278 len 0002CD88 (179 KiB): DRAM[0m
+[0;32mI (221) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (226) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (232) heap_init: At 4008A098 len 00015F68 (87 KiB): IRAM[0m
+[0;32mI (238) spi_flash: detected chip: generic[0m
+[0;32mI (241) spi_flash: flash io: dio[0m
+[0;32mI (245) main_task: Started on CPU0[0m
+[0;32mI (247) main_task: Calling app_main()[0m
+[0;32mI (250) souvenir: LCD_PIN_TEST: mỗi chân lên 3.3 V trong 3 s, chân còn lại 0 V[0m
+[0;32mI (258) souvenir: IO23 MOSI  -> J2 34 = 3.3V[0m
+[0;32mI (3262) souvenir: IO21 D/C   -> J2 36 = 3.3V[0m
+[0;32mI (6262) souvenir: IO18 SCK   -> J2 37 = 3.3V[0m
+[0;32mI (9262) souvenir: IO5  CS    -> J2 38 = 3.3V[0m
+[0;32mI (12262) souvenir: IO22 RESET -> J2 10 = 3.3V[0m
+[0;32mI (15262) souvenir: IO23 MOSI  -> J2 34 = 3.3V[0m
+[0;32mI (18262) souvenir: IO21 D/C   -> J2 36 = 3.3V[0m
+[0;32mI (21262) souvenir: IO18 SCK   -> J2 37 = 3.3V[0m
+[0;32mI (24262) souvenir: IO5  CS    -> J2 38 = 3.3V[0m
+[0;32mI (27262) souvenir: IO22 RESET -> J2 10 = 3.3V[0m
+[0;32mI (30262) souvenir: IO23 MOSI  -> J2 34 = 3.3V[0m
+[0;32mI (33262) souvenir: IO21 D/C   -> J2 36 = 3.3V[0m
+[0;32mI (36262) souvenir: IO18 SCK   -> J2 37 = 3.3V[0m
+[0;32mI (39262) souvenir: IO5  CS    -> J2 38 = 3.3V[0m
+[0;32mI (42262) souvenir: IO22 RESET -> J2 10 = 3.3V[0m
+[0;32mI (45262) souvenir: IO23 MOSI  -> J2 34 = 3.3V[0m
+[0;32mI (48262) souvenir: IO21 D/C   -> J2 36 = 3.3V[0m
+[0;32mI (51262) souvenir: IO18 SCK   -> J2 37 = 3.3V[0m
+[0;32mI (54262) souvenir: IO5  CS    -> J2 38 = 3.3V[0m
+[0;32mI (57262) souvenir: IO22 RESET -> J2 10 = 3.3V[0m
+[0;32mI (60262) souvenir: IO23 MOSI  -> J2 34 = 3.3V[0m
+[0;32mI (63262) souvenir: IO21 D/C   -> J2 36 = 3.3V[0m
+[0;32mI (66262) souvenir: IO18 SCK   -> J2 37 = 3.3V[0m
+[0;32mI (69262) souvenir: IO5  CS    -> J2 38 = 3.3V[0m
+[0;32mI (72262) souvenir: IO22 RESET -> J2 10 = 3.3V[0m
+[0;32mI (75262) souvenir: IO23 MOSI  -> J2 34 = 3.3V[0m
+[0;32mI (78262) souvenir: IO21 D/C   -> J2 36 = 3.3V[0m
+[0;32mI (81262) souvenir: IO18 SCK   -> J2 37 = 3.3V[0m
+[0;32mI (84262) souvenir: IO5  CS    -> J2 38 = 3.3V[0m
+[0;32mI (87262) souvenir: IO22 RESET -> J2 10 = 3.3V[0m
+[0;32mI (90262) souvenir: IO23 MOSI  -> J2 34 = 3.3V[0m
+[0;32mI (93262) souvenir: IO21 D/C   -> J2 36 = 3.3V[0m
+[0;32mI (96262) souvenir: IO18 SCK   -> J2 37 = 3.3V[0m
+[0;32mI (99262) souvenir: IO5  CS    -> J2 38 = 3.3V[0m
+[0;32mI (102262) souvenir: IO22 RESET -> J2 10 = 3.3V[0m
+[0;32mI (105262) souvenir: IO23 MOSI  -> J2 34 = 3.3V[0m
+[0;32mI (108262) souvenir: IO21 D/C   -> J2 36 = 3.3V[0m
+[0;32mI (111262) souvenir: IO18 SCK   -> J2 37 = 3.3V[0m
+[0;32mI (114262) souvenir: IO5  CS    -> J2 38 = 3.3V[0m
+[0;32mI (117262) souvenir: IO22 RESET -> J2 10 = 3.3V[0m
+[0;32mI (120262) souvenir: IO23 MOSI  -> J2 34 = 3.3V[0m
+[0;32mI (123262) souvenir: IO21 D/C   -> J2 36 = 3.3V[0m
+[0;32mI (126262) souvenir: IO18 SCK   -> J2 37 = 3.3V[0m

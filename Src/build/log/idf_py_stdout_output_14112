@@ -1,0 +1,135 @@
+Command: C:\Users\HTSang\.espressif\python_env\idf6.0_py3.11_env\Scripts\python.exe C:\esp\v6.0.3\esp-idf\tools/idf_monitor.py -p COM34 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 D:\ESP32_ws\FW_ESP32_Souvenir\Src\build\souvenir.elf D:\ESP32_ws\FW_ESP32_Souvenir\Src\build\bootloader\bootloader.elf --force-color -m 'C:\Users\HTSang\.espressif\python_env\idf6.0_py3.11_env\Scripts\python.exe' 'C:\esp\v6.0.3\esp-idf\tools\idf.py' '-p' 'COM34' '-b' '115200'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6340
+load:0x40078000,len:15884
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.0.3 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Nov 29 2026 21:02:02[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v3.1[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (35) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (42) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (49) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (69) boot:  2 factory          factory app      00 00 00010000 00200000[0m
+[0;32mI (75) boot:  3 images           Unknown data     01 40 00210000 00050000[0m
+[0;32mI (82) boot: End of partition table[0m
+[0;32mI (85) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=42478h (271480) map[0m
+[0;32mI (190) esp_image: segment 1: paddr=000524a0 vaddr=3ffb0000 size=046ech ( 18156) load[0m
+[0;32mI (198) esp_image: segment 2: paddr=00056b94 vaddr=40080000 size=09484h ( 38020) load[0m
+[0;32mI (214) esp_image: segment 3: paddr=00060020 vaddr=400d0020 size=b61ach (745900) map[0m
+[0;32mI (482) esp_image: segment 4: paddr=001161d4 vaddr=40089484 size=0e504h ( 58628) load[0m
+[0;32mI (507) esp_image: segment 5: paddr=001246e0 vaddr=50000000 size=0008ch (   140) load[0m
+[0;32mI (519) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (519) boot: Disabling RNG early entropy source...[0m
+[0;32mI (529) cpu_start: Multicore app[0m
+[0;32mI (538) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (538) cpu_start: Pro cpu start user code[0m
+[0;32mI (538) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (540) app_init: Application information:[0m
+[0;32mI (543) app_init: Project name:     souvenir[0m
+[0;32mI (547) app_init: App version:      1[0m
+[0;32mI (551) app_init: Compile time:     Nov 29 2026 21:01:08[0m
+[0;32mI (556) app_init: ELF file SHA256:  c8c4755db...[0m
+[0;32mI (560) app_init: ESP-IDF:          v6.0.3[0m
+[0;32mI (564) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (568) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (572) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (576) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (582) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (587) heap_init: At 3FFC3090 len 0001CF70 (115 KiB): DRAM[0m
+[0;32mI (592) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (598) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (603) heap_init: At 40097988 len 00008678 (33 KiB): IRAM[0m
+[0;32mI (610) spi_flash: detected chip: generic[0m
+[0;32mI (612) spi_flash: flash io: dio[0m
+[0;32mI (617) main_task: Started on CPU0[0m
+[0;32mI (619) main_task: Calling app_main()[0m
+[0;32mI (1230) wifi:wifi driver task: 3ffcba44, prio:23, stack:6656, core=0[0m
+[0;32mI (1250) wifi:wifi firmware version: da143fa[0m
+[0;32mI (1250) wifi:wifi certification version: v7.0[0m
+[0;32mI (1250) wifi:config NVS flash: enabled[0m
+[0;32mI (1251) wifi:config nano formatting: disabled[0m
+[0;32mI (1255) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1260) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1264) wifi:Init management short buffer num: 32[0m
+[0;32mI (1269) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1273) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1277) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1281) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1286) wifi_init: rx ba win: 6[0m
+[0;32mI (1288) wifi_init: accept mbox: 6[0m
+[0;32mI (1291) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1294) wifi_init: udp mbox: 6[0m
+[0;32mI (1297) wifi_init: tcp mbox: 6[0m
+[0;32mI (1300) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1303) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1306) wifi_init: tcp mss: 1440[0m
+[0;32mI (1309) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1313) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1318) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (1397) wifi:mode : sta (08:a6:f7:1d:a1:64)[0m
+[0;32mI (1398) wifi:enable tsf[0m
+[0;32mI (1402) WIFI_APP: joining 'Phong_Tro_Tan_Phu'[0m
+[0;33mW (1412) wifi:FT-PSK present but FT disabled, falling back to WPA2-PSK[0m
+[0;32mI (1416) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1418) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (1434) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (1440) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (1464) wifi:connected with Phong_Tro_Tan_Phu, aid = 4, channel 6, BW20, bssid = 48:4a:e9:5d:45:e0[0m
+[0;32mI (1465) wifi:security: WPA2-PSK, phy: bgn, rssi: -80, cipher(pairwise:0x3, group:0x3), pmf:0[0m
+[0;32mI (1479) wifi:pm start, type: 1[0m
+
+[0;32mI (1480) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (1494) wifi:<ba-add>idx:0 (ifx:0, 48:4a:e9:5d:45:e0), tid:0, ssn:2, winSize:64[0m
+[0;32mI (1567) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (1855) souvenir: ready[0m
+[0;32mI (1856) souvenir: battery 2870 mV | USB yes | not charging[0m
+[0;32mI (2529) esp_netif_handlers: sta ip: 172.31.98.232, mask: 255.255.254.0, gw: 172.31.98.1[0m
+[0;32mI (2530) WIFI_APP: connected to 'Phong_Tro_Tan_Phu'[0m
+[0;32mI (9573) wifi:mode : sta (08:a6:f7:1d:a1:64) + softAP (08:a6:f7:1d:a1:65)[0m
+[0;32mI (9580) wifi:Total power save buffer number: 16[0m
+[0;32mI (9581) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (9582) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (9590) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (9602) wifi:Total power save buffer number: 16[0m
+[0;32mI (9605) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (30460) wifi:station: c2:23:19:a1:ea:dc join, AID=1, bgn, 20[0m
+[0;32mI (31240) wifi:<ba-add>idx:2 (ifx:1, c2:23:19:a1:ea:dc), tid:0, ssn:2, winSize:64[0m
+[0;32mI (31891) souvenir: battery 1928 mV | USB yes | not charging[0m
+[0;32mI (32122) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+[0;32mI (44047) wifi:<ba-add>idx:3 (ifx:1, c2:23:19:a1:ea:dc), tid:1, ssn:0, winSize:64[0m
+[0;33mW (61156) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;32mI (61920) souvenir: battery 1274 mV | USB yes | not charging[0m
+[0;33mW (65755) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;32mI (91928) souvenir: battery 862 mV | USB yes | not charging[0m
+[0;32mI (121944) souvenir: battery 628 mV | USB yes | not charging[0m
+[0;32mI (151950) souvenir: battery 504 mV | USB yes | not charging[0m
+[0;32mI (181957) souvenir: battery 442 mV | USB yes | not charging[0m
+[0;32mI (211970) souvenir: battery 418 mV | USB yes | not charging[0m
+[0;32mI (241979) souvenir: battery 416 mV | USB yes | not charging[0m
+[0;32mI (271996) souvenir: battery 412 mV | USB yes | not charging[0m
+[0;32mI (302003) souvenir: battery 416 mV | USB yes | not charging[0m
+[0;32mI (332010) souvenir: battery 418 mV | USB yes | not charging[0m
+[0;32mI (362034) souvenir: battery 418 mV | USB yes | not charging[0m
+[0;32mI (392052) souvenir: battery 422 mV | USB yes | not charging[0m
+[0;32mI (422085) souvenir: battery 418 mV | USB yes | not charging[0m
+[0;32mI (452111) souvenir: battery 420 mV | USB yes | not charging[0m
+[0;32mI (482150) souvenir: battery 422 mV | USB yes | not charging[0m
+[0;32mI (512170) souvenir: battery 424 mV | USB yes | not charging[0m
+[0;32mI (542208) souvenir: battery 1658 mV | USB yes | not charging[0m
+[0;32mI (572253) souvenir: battery 1742 mV | USB yes | not charging[0m
+[0;32mI (602365) souvenir: battery 1354 mV | USB yes | not charging[0m
+[0;32mI (632397) souvenir: battery 902 mV | USB yes | not charging[0m
+[0;32mI (662446) souvenir: battery 664 mV | USB yes | not charging[0m
+[0;32mI (692491) souvenir: battery 540 mV | USB yes | not charging[0m

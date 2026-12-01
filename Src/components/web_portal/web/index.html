@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Souvenir · Images</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c121c;color:#eef5ff;font:17px system-ui,sans-serif;padding:28px 20px}main{max-width:440px;margin:auto}h1{font-size:32px;margin-bottom:8px}p{line-height:1.5;color:#b6c7de}label{display:block;margin:24px 0 12px}input,button{width:100%;font:inherit;padding:14px;border-radius:12px}input{border:1px solid #415675;background:#142236}button{border:0;background:#50c8ff;color:#071422;font-weight:700;margin-top:18px}button:disabled{opacity:.45}canvas{display:none;max-width:100%;max-height:42vh;margin:20px auto;background:black;border-radius:8px}progress{width:100%;margin-top:20px;accent-color:#50c8ff}#status{min-height:3em}small{color:#b6c7de}
+</style>
+<main>
+<h1>Images</h1>
+<p>Choose a photo for your Souvenir. The new image replaces the previous one and stays after power off.</p>
+<label for="photo">Choose photo</label>
+<input id="photo" type="file" accept="image/*">
+<label style="margin:14px 0 0"><input id="fill" type="checkbox" checked style="width:auto;margin-right:8px">Fill the whole screen (crop edges)</label>
+<label style="margin:8px 0 0"><input id="sharp" type="checkbox" checked style="width:auto;margin-right:8px">Sharpen</label>
+<canvas id="preview"></canvas>
+<button id="send" disabled>Send to board</button>
+<progress id="progress" max="100" value="0" hidden></progress>
+<p id="status" role="status" aria-live="polite">Choose a photo to send.</p>
+<p><a href="/wifi" style="color:#50c8ff">Wi-Fi settings</a></p>
+<small>Keep this page open while sending. If your phone says this Wi-Fi has no Internet, stay connected. If a photo cannot open, try JPEG or PNG.</small>
+</main>
+<script>
+'use strict';
+const photo=document.getElementById('photo'), canvas=document.getElementById('preview');
+const send=document.getElementById('send'), status=document.getElementById('status');
+const progress=document.getElementById('progress');
+let packet=null, selection=0;
+function crc32(bytes){
+  let crc=0xffffffff;
+  for(const byte of bytes){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
+  return (crc^0xffffffff)>>>0;
+}
+// RGB565 with Floyd-Steinberg dithering (smooth gradients instead of bands).
+// rgba is updated with the quantized colors, so the preview matches the board.
+function encodeImage(rgba,w,h){
+  const data=new Uint8Array(16+w*h*2), view=new DataView(data.buffer);
+  data.set([73,77,71,49]);view.setUint16(4,w,true);view.setUint16(6,h,true);
+  view.setUint32(8,w*h*2,true);
+  const err=new Float32Array(w*h*3), levels=[31,63,31];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const p=y*w+x, q=[0,0,0];
+    for(let c=0;c<3;c++){
+      const v=Math.min(255,Math.max(0,rgba[p*4+c]+err[p*3+c]));
+      const n=Math.round(v*levels[c]/255), back=n*255/levels[c], e=v-back;
+      q[c]=n;rgba[p*4+c]=back;
+      if(x+1<w)err[(p+1)*3+c]+=e*7/16;
+      if(y+1<h){
+        if(x>0)err[(p+w-1)*3+c]+=e*3/16;
+        err[(p+w)*3+c]+=e*5/16;
+        if(x+1<w)err[(p+w+1)*3+c]+=e/16;
+      }
+    }
+    view.setUint16(16+p*2,(q[0]<<11)|(q[1]<<5)|q[2],true);
+  }
+  view.setUint32(12,crc32(data.subarray(16)),true);
+  return data;
+}
+// Mild unsharp mask: restores edges softened by the downscale.
+function sharpen(rgba,w,h,amount){
+  const src=new Uint8ClampedArray(rgba);
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+    const i=(y*w+x)*4;
+    for(let c=0;c<3;c++){
+      const blur=(src[i-4+c]+src[i+4+c]+src[i-w*4+c]+src[i+w*4+c])/4;
+      rgba[i+c]=src[i+c]+amount*(src[i+c]-blur);
+    }
+  }
+}
+// High quality downscale: halve step by step, then the final size.
+function resize(img,sx,sy,sw,sh,w,h){
+  let cur=document.createElement('canvas'), cw=sw, ch=sh;
+  while(cw/2>=w*2&&ch/2>=h*2){cw=Math.round(cw/2);ch=Math.round(ch/2);}
+  cur.width=cw;cur.height=ch;
+  let ctx=cur.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);ctx.drawImage(img,sx,sy,sw,sh,0,0,cw,ch);
+  while(cw/2>=w){
+    const next=document.createElement('canvas');next.width=Math.round(cw/2);next.height=Math.round(ch/2);
+    const n=next.getContext('2d');n.imageSmoothingQuality='high';n.drawImage(cur,0,0,next.width,next.height);
+    cur=next;cw=next.width;ch=next.height;
+  }
+  canvas.width=w;canvas.height=h;
+  ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.drawImage(cur,0,0,w,h);
+  return ctx;
+}
+let source=null;
+function prepare(){
+  const img=source;if(!img)return;
+  const iw=img.naturalWidth, ih=img.naturalHeight;
+  // Screen 240x320 portrait. Fill: crop to 3:4 and cover the screen. Fit: whole photo.
+  let sx=0,sy=0,sw=iw,sh=ih;
+  if($fill.checked){
+    if(iw*4>ih*3){sw=Math.round(ih*3/4);sx=Math.round((iw-sw)/2);}
+    else{sh=Math.round(iw*4/3);sy=Math.round((ih-sh)/2);}
+  }
+  const scale=Math.min(1,240/sw,320/sh);
+  const w=Math.max(1,Math.round(sw*scale)), h=Math.max(1,Math.round(sh*scale));
+  const ctx=resize(img,sx,sy,sw,sh,w,h);
+  const pixels=ctx.getImageData(0,0,w,h);
+  if($sharp.checked&&scale<1)sharpen(pixels.data,w,h,0.6);
+  packet=encodeImage(pixels.data,w,h);
+  ctx.putImageData(pixels,0,0);
+  canvas.style.display='block';send.disabled=false;
+  status.textContent=`Ready: ${w} × ${h}. Tap Send to board.`;
+}
+const $fill=document.getElementById('fill'), $sharp=document.getElementById('sharp');
+$fill.onchange=$sharp.onchange=()=>{if(source){packet=null;send.disabled=true;setTimeout(prepare,0);}};
+photo.addEventListener('change',async()=>{
+  const selected=++selection, file=photo.files[0];
+  packet=null;source=null;send.disabled=true;canvas.style.display='none';progress.hidden=true;
+  if(!file){status.textContent='Choose a photo.';return;}
+  if(file.size>30*1024*1024){status.textContent='Choose a photo smaller than 30 MB.';return;}
+  const url=URL.createObjectURL(file);
+  status.textContent='Preparing photo...';
+  try{
+    const img=new Image();
+    await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});
+    if(selected!==selection)return;
+    // Browser image decoding applies the photo orientation before canvas drawing.
+    if(!img.naturalWidth||!img.naturalHeight)throw new Error('Empty image');
+    await img.decode().catch(()=>{});
+    URL.revokeObjectURL(url);
+    source=img;prepare();
+  }catch(error){if(selected===selection)status.textContent='Cannot open this photo. Choose JPEG or PNG.';}
+});
+send.addEventListener('click',()=>{
+  if(!packet)return;
+  send.disabled=true;photo.disabled=true;progress.hidden=false;progress.value=0;
+  status.textContent='Sending...';
+  const xhr=new XMLHttpRequest();xhr.open('POST','/upload');xhr.timeout=75000;
+  xhr.setRequestHeader('Content-Type','application/octet-stream');
+  xhr.setRequestHeader('X-Portal','1');
+  xhr.upload.onprogress=e=>{if(e.lengthComputable){progress.value=e.loaded*100/e.total;status.textContent=progress.value>=100?'Verifying and saving...':`Sending... ${Math.floor(progress.value)}%`;}};
+  xhr.onload=()=>{status.textContent=xhr.status===200?xhr.responseText:('Upload failed: '+xhr.responseText);};
+  xhr.onerror=()=>{status.textContent='Connection lost. Reconnect to SOUVENIR Wi-Fi and send again.';};
+  xhr.ontimeout=()=>{status.textContent='Upload timed out. Check Images on the board before retrying.';};
+  xhr.onloadend=()=>{send.disabled=false;photo.disabled=false;};
+  xhr.send(packet);
+});
+</script>
+</html>

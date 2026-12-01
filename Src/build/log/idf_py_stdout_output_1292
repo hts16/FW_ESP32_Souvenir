@@ -1,0 +1,16 @@
+Command: C:\Users\HTSang\.espressif\python_env\idf6.0_py3.11_env\Scripts\python.exe -m esptool -p COM19 -b 115200 --before default-reset --after hard-reset --chip esp32 erase-flash
+esptool v5.4.0
+Serial port COM19:
+Connecting...
+Connected to ESP32 on COM19:
+Chip type:          ESP32-D0WD-V3 (revision v3.1)
+Features:           Wi-Fi, BT, Dual Core + LP Core, 240MHz, Vref calibration in eFuse, Coding Scheme None
+Crystal frequency:  48MHz
+MAC:                08:a6:f7:1d:a1:64
+
+Stub flasher is already running. No upload is necessary.
+
+Erasing flash memory (this may take a while)...
+Flash memory erased successfully in 0.0 seconds.
+
+Hard resetting via RTS pin...

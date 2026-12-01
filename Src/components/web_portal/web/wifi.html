@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Souvenir · Wi-Fi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c121c;color:#eef5ff;font:17px system-ui,sans-serif;padding:24px 18px}
+main{max-width:440px;margin:auto}h1{font-size:30px;margin:0 0 16px}h2{font-size:15px;color:#8ea3c0;text-transform:uppercase;letter-spacing:.06em;margin:28px 0 8px}
+.card,.row{background:#142236;border-radius:14px;padding:14px 16px}.row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dim{color:#8ea3c0;font-size:14px}.ok{color:#5be37d}.bad{color:#ff6b6b}
+button{font:inherit;border:0;border-radius:10px;padding:9px 14px;background:#50c8ff;color:#071422;font-weight:700}button.alt{background:#2a3b55;color:#eef5ff}
+button:disabled{opacity:.45}input{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid #415675;background:#0c121c;color:#eef5ff;margin-top:10px}
+form{background:#142236;border-radius:14px;padding:14px 16px;margin-top:8px}form .btns{display:flex;gap:8px;margin-top:10px}form .btns button{flex:1}
+#msg{min-height:1.5em;margin-top:12px}a{color:#50c8ff}
+</style>
+<main>
+<h1>Wi-Fi</h1>
+<div class="card"><div id="state">Loading...</div><div id="detail" class="dim"></div></div>
+<p id="msg" role="status" aria-live="polite"></p>
+<h2>Networks nearby <button id="scan" class="alt" style="float:right;padding:4px 10px;font-size:14px">Scan</button></h2>
+<div id="aps"><p class="dim">Scanning...</p></div>
+<form id="join" hidden>
+  <div id="joinName" class="name"></div>
+  <input id="pass" type="password" placeholder="Password (8-63 characters)" autocomplete="off">
+  <label class="dim"><input id="show" type="checkbox" style="width:auto;margin:10px 6px 0 0">Show password</label>
+  <div class="btns"><button type="button" class="alt" id="cancel">Cancel</button><button>Join</button></div>
+</form>
+<h2>Saved networks</h2>
+<div id="saved"></div>
+<p class="dim">Joining a network on another channel can drop this page for a few seconds. Reconnect to SOUVENIR Wi-Fi if it does not come back.</p>
+<p><a href="/">Send a photo</a></p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let target=null;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bars=r=>r>=-55?'▂▄▆█':r>=-67?'▂▄▆':r>=-78?'▂▄':'▂';
+async function post(path,body){
+  const r=await fetch(path,{method:'POST',headers:{'X-Portal':'1','Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  const t=await r.text();$('msg').textContent=t;$('msg').className=r.ok?'':'bad';return r.ok;
+}
+function render(d){
+  const err={wrong_password:'Incorrect password',not_found:'Network not found',other:'Could not connect'}[d.error];
+  if(d.state==='connected'){$('state').innerHTML='<span class="ok">Connected</span> · '+esc(d.ssid);$('detail').textContent=`IP ${d.ip}  ·  ${d.rssi} dBm`;}
+  else if(d.state==='connecting'){$('state').textContent='Connecting to '+d.ssid+'...';$('detail').textContent='';}
+  else{$('state').innerHTML='<span class="bad">Not connected</span>';$('detail').textContent=err?`${err}: ${d.error_ssid}`:'';}
+  $('aps').innerHTML=d.aps.length?'':`<p class="dim">${d.scanning?'Scanning...':'No networks found. Tap Scan.'}</p>`;
+  d.aps.forEach(a=>{
+    const row=document.createElement('div');row.className='row';
+    const cur=d.state==='connected'&&a.ssid===d.ssid;
+    row.innerHTML=`<span class="name">${esc(a.ssid)}</span><span class="dim">${a.lock?'🔒 ':''}${bars(a.rssi)}</span>`;
+    const b=document.createElement('button');b.textContent=cur?'Connected':'Join';b.disabled=cur;
+    b.onclick=()=>a.lock&&!a.saved?ask(a.ssid):post('/api/wifi/connect',{ssid:a.ssid,pass:''});
+    row.append(b);$('aps').append(row);
+  });
+  $('saved').innerHTML=d.saved.length?'':'<p class="dim">None</p>';
+  d.saved.forEach(s=>{
+    const row=document.createElement('div');row.className='row';
+    row.innerHTML=`<span class="name">${esc(s)}</span>`;
+    const j=document.createElement('button');j.className='alt';j.textContent='Join';j.onclick=()=>post('/api/wifi/connect',{ssid:s,pass:''});
+    const f=document.createElement('button');f.className='alt';f.textContent='Forget';
+    f.onclick=()=>{if(confirm('Forget '+s+'?'))post('/api/wifi/forget',{ssid:s}).then(refresh);};
+    row.append(j,f);$('saved').append(row);
+  });
+}
+function ask(ssid){target=ssid;$('joinName').textContent=ssid;$('pass').value='';$('join').hidden=false;$('pass').focus();}
+$('cancel').onclick=()=>{$('join').hidden=true;target=null;};
+$('show').onchange=()=>{$('pass').type=$('show').checked?'text':'password';};
+$('join').onsubmit=async e=>{
+  e.preventDefault();const p=$('pass').value;
+  if(p.length<8||p.length>63){$('msg').textContent='Password must be 8-63 characters.';$('msg').className='bad';return;}
+  if(await post('/api/wifi/connect',{ssid:target,pass:p}))$('join').hidden=true;
+};
+$('scan').onclick=()=>post('/api/wifi/scan').then(refresh);
+async function refresh(){
+  try{const r=await fetch('/api/wifi',{cache:'no-store'});render(await r.json());}
+  catch(e){$('state').textContent='Board not reachable. Stay on SOUVENIR Wi-Fi.';}
+}
+refresh();post('/api/wifi/scan').then(()=>setTimeout(refresh,2500));
+setInterval(refresh,3000);
+</script>
+</html>

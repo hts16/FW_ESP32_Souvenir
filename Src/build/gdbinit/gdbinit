@@ -1,0 +1,2 @@
+source D:/ESP32_ws/FW_ESP32_Souvenir/Src/build/gdbinit/symbols
+source D:/ESP32_ws/FW_ESP32_Souvenir/Src/build/gdbinit/connect

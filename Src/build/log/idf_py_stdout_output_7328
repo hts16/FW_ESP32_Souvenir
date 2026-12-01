@@ -1,0 +1,123 @@
+Command: C:\Users\HTSang\.espressif\python_env\idf6.0_py3.11_env\Scripts\python.exe C:\esp\v6.0.3\esp-idf\tools/idf_monitor.py -p COM34 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 D:\ESP32_ws\FW_ESP32_Souvenir\Src\build\souvenir.elf D:\ESP32_ws\FW_ESP32_Souvenir\Src\build\bootloader\bootloader.elf --force-color -m 'C:\Users\HTSang\.espressif\python_env\idf6.0_py3.11_env\Scripts\python.exe' 'C:\esp\v6.0.3\esp-idf\tools\idf.py' '-p' 'COM34' '-b' '115200'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6340
+load:0x40078000,len:15884
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.0.3 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Nov 29 2026 21:02:02[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v3.1[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (35) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (42) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (49) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (69) boot:  2 factory          factory app      00 00 00010000 00200000[0m
+[0;32mI (75) boot:  3 images           Unknown data     01 40 00210000 00050000[0m
+[0;32mI (82) boot: End of partition table[0m
+[0;32mI (85) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=42138h (270648) map[0m
+[0;32mI (190) esp_image: segment 1: paddr=00052160 vaddr=3ffb0000 size=046ech ( 18156) load[0m
+[0;32mI (197) esp_image: segment 2: paddr=00056854 vaddr=40080000 size=097c4h ( 38852) load[0m
+[0;32mI (214) esp_image: segment 3: paddr=00060020 vaddr=400d0020 size=b5f48h (745288) map[0m
+[0;32mI (482) esp_image: segment 4: paddr=00115f70 vaddr=400897c4 size=0e1c4h ( 57796) load[0m
+[0;32mI (506) esp_image: segment 5: paddr=0012413c vaddr=50000000 size=0008ch (   140) load[0m
+[0;32mI (518) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (518) boot: Disabling RNG early entropy source...[0m
+[0;32mI (529) cpu_start: Multicore app[0m
+[0;32mI (537) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (537) cpu_start: Pro cpu start user code[0m
+[0;32mI (537) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (539) app_init: Application information:[0m
+[0;32mI (543) app_init: Project name:     souvenir[0m
+[0;32mI (547) app_init: App version:      1[0m
+[0;32mI (550) app_init: Compile time:     Nov 29 2026 21:01:08[0m
+[0;32mI (555) app_init: ELF file SHA256:  276c63549...[0m
+[0;32mI (560) app_init: ESP-IDF:          v6.0.3[0m
+[0;32mI (564) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (567) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (571) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (575) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (582) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (587) heap_init: At 3FFC3020 len 0001CFE0 (115 KiB): DRAM[0m
+[0;32mI (592) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (597) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (603) heap_init: At 40097988 len 00008678 (33 KiB): IRAM[0m
+[0;32mI (609) spi_flash: detected chip: generic[0m
+[0;32mI (612) spi_flash: flash io: dio[0m
+[0;32mI (616) main_task: Started on CPU0[0m
+[0;32mI (618) main_task: Calling app_main()[0m
+[0;32mI (1230) wifi:wifi driver task: 3ffcb9f4, prio:23, stack:6656, core=0[0m
+[0;32mI (1249) wifi:wifi firmware version: da143fa[0m
+[0;32mI (1250) wifi:wifi certification version: v7.0[0m
+[0;32mI (1250) wifi:config NVS flash: enabled[0m
+[0;32mI (1250) wifi:config nano formatting: disabled[0m
+[0;32mI (1255) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1260) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1264) wifi:Init management short buffer num: 32[0m
+[0;32mI (1268) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1272) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1277) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1280) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1286) wifi_init: rx ba win: 6[0m
+[0;32mI (1287) wifi_init: accept mbox: 6[0m
+[0;32mI (1290) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1293) wifi_init: udp mbox: 6[0m
+[0;32mI (1296) wifi_init: tcp mbox: 6[0m
+[0;32mI (1299) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1302) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1306) wifi_init: tcp mss: 1440[0m
+[0;32mI (1309) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1312) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1319) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (1398) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (1412) wifi:mode : sta (08:a6:f7:1d:a1:64)[0m
+[0;32mI (1413) wifi:enable tsf[0m
+[0;32mI (1416) WIFI_APP: joining 'Phong_Tro_Tan_Phu'[0m
+[0;33mW (1486) wifi:FT-PSK present but FT disabled, falling back to WPA2-PSK[0m
+[0;32mI (1491) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1492) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (1503) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (1513) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (1607) wifi:connected with Phong_Tro_Tan_Phu, aid = 4, channel 6, BW20, bssid = 48:4a:e9:5d:45:e0[0m
+[0;32mI (1608) wifi:security: WPA2-PSK, phy: bgn, rssi: -84, cipher(pairwise:0x3, group:0x3), pmf:0[0m
+[0;32mI (1617) wifi:pm start, type: 1[0m
+
+[0;32mI (1617) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (1690) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (1774) wifi:<ba-add>idx:0 (ifx:0, 48:4a:e9:5d:45:e0), tid:0, ssn:2, winSize:64[0m
+[0;32mI (1945) souvenir: ready[0m
+[0;32mI (1947) souvenir: battery 1904 mV | USB yes | not charging[0m
+[0;32mI (2935) esp_netif_handlers: sta ip: 172.31.98.232, mask: 255.255.254.0, gw: 172.31.98.1[0m
+[0;32mI (2936) WIFI_APP: connected to 'Phong_Tro_Tan_Phu'[0m
+[0;32mI (5906) wifi:<ba-del>idx:0, tid:0[0m
+[0;32mI (5907) wifi:<ba-add>idx:0 (ifx:0, 48:4a:e9:5d:45:e0), tid:0, ssn:4, winSize:64[0m
+[0;32mI (31960) souvenir: battery 1372 mV | USB yes | not charging[0m
+[0;32mI (61967) souvenir: battery 1004 mV | USB yes | not charging[0m
+[0;32mI (91973) souvenir: battery 744 mV | USB yes | not charging[0m
+[0;32mI (121976) souvenir: battery 576 mV | USB yes | not charging[0m
+[0;32mI (151979) souvenir: battery 462 mV | USB yes | not charging[0m
+[0;32mI (181985) souvenir: battery 392 mV | USB yes | not charging[0m
+[0;32mI (211992) souvenir: battery 358 mV | USB yes | not charging[0m
+[0;32mI (241996) souvenir: battery 328 mV | USB yes | not charging[0m
+[0;32mI (271999) souvenir: battery 316 mV | USB yes | not charging[0m
+[0;32mI (302005) souvenir: battery 310 mV | USB yes | not charging[0m
+[0;32mI (332009) souvenir: battery 310 mV | USB yes | not charging[0m
+[0;32mI (362012) souvenir: battery 308 mV | USB yes | not charging[0m
+[0;32mI (392017) souvenir: battery 304 mV | USB yes | not charging[0m
+[0;32mI (422023) souvenir: battery 306 mV | USB yes | not charging[0m
+[0;32mI (452034) souvenir: battery 302 mV | USB yes | not charging[0m
+[0;32mI (482044) souvenir: battery 304 mV | USB yes | not charging[0m
+[0;32mI (512051) souvenir: battery 304 mV | USB yes | not charging[0m
+[0;32mI (542062) souvenir: battery 296 mV | USB yes | not charging[0m
+[0;32mI (572069) souvenir: battery 292 mV | USB yes | not charging[0m
+[0;32mI (602078) souvenir: battery 298 mV | USB yes | not charging[0m
+[0;32mI (632098) souvenir: battery 294 m

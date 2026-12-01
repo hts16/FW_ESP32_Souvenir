@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Souvenir Board – Sơ đồ khối</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --card:#ffffff; --ink:#1d1d1f; --mute:#6b6b70; --line:#d9d9de;
+    --pwr:#d1452f; --data:#2563eb; --ctl:#16a34a; --bl:#e08a00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{padding:28px 32px 8px}
+  h1{margin:0;font-size:24px}
+  .sub{color:var(--mute);font-size:14px;margin-top:4px}
+  main{padding:8px 32px 40px;max-width:1280px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:18px}
+  h2{font-size:17px;margin:0 0 10px}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:8px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{display:inline-block;width:22px;height:4px;border-radius:2px}
+  svg{width:100%;height:auto;display:block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mute);font-weight:600}
+  td.num{text-align:right;white-space:nowrap}
+  .note{font-size:13px;color:var(--mute);margin-top:8px}
+  .warn{background:#fff6e5;border-left:3px solid var(--bl);padding:8px 12px;border-radius:6px;font-size:13.5px;margin-top:10px}
+  code{background:#f0f0f2;padding:1px 5px;border-radius:4px;font-size:12.5px}
+  .tabs{display:flex;gap:6px;padding:10px 32px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+  .tb{border:1px solid var(--line);border-bottom:none;background:#ececef;padding:8px 18px;border-radius:8px 8px 0 0;font:600 14px inherit;cursor:pointer;color:var(--mute)}
+  .tb.on{background:var(--card);color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Souvenir Board — Sơ đồ khối phần cứng</h1>
+  <div class="sub">ESP32-WROOM-32E · Màn hình ER-TFT022-1 (ILI9341, SPI 4 dây) · 3 nút nhấn · Pin LiPo 800 mAh (6×30×40 mm) · nạp code qua USB-C (CH340C)</div>
+</header>
+<nav class="tabs"><button class="tb on" data-t="tab-block">Sơ đồ khối</button></nav>
+<main>
+<div id="tab-block" class="tab">
+<section class="card">
+  <h2>Sơ đồ khối</h2>
+  <div class="legend">
+    <span><i style="background:var(--pwr)"></i>Nguồn</span>
+    <span><i style="background:var(--data)"></i>Dữ liệu (SPI / USB / UART)</span>
+    <span><i style="background:var(--ctl)"></i>Điều khiển / GPIO</span>
+    <span><i style="background:var(--bl)"></i>Đèn nền</span>
+  </div>
+  <svg viewBox="0 0 1320 760" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Roboto, Arial, sans-serif">
+<defs>
+<marker id="aP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d1452f"/></marker>
+<marker id="aD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="aC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+<marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e08a00"/></marker>
+<style>
+.box{fill:#fff;stroke:#3b3b40;stroke-width:1.5}.boxP{fill:#fdf0ee;stroke:#d1452f;stroke-width:1.5}
+.boxM{fill:#eef4ff;stroke:#2563eb;stroke-width:1.8}.boxS{fill:#fff;stroke:#9aa4b8;stroke-width:1}
+.t{font-size:15px;font-weight:700;fill:#1d1d1f}.s{font-size:12px;fill:#55555a}.s2{font-size:13px;font-weight:700;fill:#1d1d1f}
+.gram{font-size:12px;fill:#e5e7eb}.lbl{font-size:11.5px;font-weight:600}
+.lp{fill:#d1452f}.ld{fill:#2563eb}.lc{fill:#16a34a}.lb{fill:#e08a00}
+.p{stroke:#d1452f;stroke-width:2.4;fill:none}.d{stroke:#2563eb;stroke-width:2.4;fill:none}
+.c{stroke:#16a34a;stroke-width:2;fill:none}.b{stroke:#e08a00;stroke-width:2.4;fill:none}
+</style></defs><rect class="boxP" x="30" y="40" width="230" height="80" rx="10"/>
+<text x="145.0" y="66" class="t" text-anchor="middle">USB-C</text>
+<text x="145.0" y="84" class="s" text-anchor="middle">5V VBUS · D+/D−</text>
+<text x="145.0" y="100" class="s" text-anchor="middle">nạp code + sạc pin</text>
+<rect class="box" x="330" y="40" width="230" height="80" rx="10"/>
+<text x="445.0" y="66" class="t" text-anchor="middle">CH340C + LDO XC6206</text>
+<text x="445.0" y="84" class="s" text-anchor="middle">USB ↔ UART0</text>
+<text x="445.0" y="100" class="s" text-anchor="middle">chỉ có điện khi cắm USB</text>
+<rect class="box" x="630" y="40" width="230" height="80" rx="10"/>
+<text x="745.0" y="66" class="t" text-anchor="middle">Mạch tự reset</text>
+<text x="745.0" y="84" class="s" text-anchor="middle">2 × MMBT3904</text>
+<text x="745.0" y="100" class="s" text-anchor="middle">DTR/RTS → EN, IO0</text>
+<rect class="boxP" x="30" y="200" width="230" height="90" rx="10"/>
+<text x="145.0" y="226" class="t" text-anchor="middle">Sạc TP4056</text>
+<text x="145.0" y="244" class="s" text-anchor="middle">R_PROG 3.0 kΩ → 400 mA</text>
+<text x="145.0" y="260" class="s" text-anchor="middle">LED đỏ: sạc · LED xanh: đầy</text>
+<rect class="boxP" x="30" y="350" width="230" height="90" rx="10"/>
+<text x="145.0" y="376" class="t" text-anchor="middle">Pin LiPo 1S 800 mAh</text>
+<text x="145.0" y="394" class="s" text-anchor="middle">6 × 30 × 40 mm · 3.0–4.2 V</text>
+<text x="145.0" y="410" class="s" text-anchor="middle">có mạch bảo vệ (PCM)</text>
+<rect class="boxP" x="330" y="350" width="230" height="90" rx="10"/>
+<text x="445.0" y="376" class="t" text-anchor="middle">Chia tải USB / pin</text>
+<text x="445.0" y="394" class="s" text-anchor="middle">D1 SS14 (từ USB)</text>
+<text x="445.0" y="410" class="s" text-anchor="middle">Q4 AO3401 (từ pin) → VSYS</text>
+<rect class="boxP" x="330" y="500" width="230" height="90" rx="10"/>
+<text x="445.0" y="526" class="t" text-anchor="middle">LDO RT9013-33</text>
+<text x="445.0" y="544" class="s" text-anchor="middle">500 mA · Iq 25 µA · VSYS → 3V3</text>
+<text x="445.0" y="560" class="s" text-anchor="middle">SW1 gạt → chân EN</text>
+<rect class="boxP" x="30" y="500" width="230" height="110" rx="10"/>
+<text x="145.0" y="526" class="t" text-anchor="middle">Đo nguồn</text>
+<text x="145.0" y="544" class="s" text-anchor="middle">VBAT 470k/470k → IO34</text>
+<text x="145.0" y="560" class="s" text-anchor="middle">VBUS 100k/100k → IO39</text>
+<text x="145.0" y="576" class="s" text-anchor="middle">LED đỏ: sạc · LED xanh: đầy</text>
+<rect class="boxM" x="630" y="200" width="290" height="380" rx="14"/>
+<text x="775" y="232" class="t" text-anchor="middle">ESP32-WROOM-32E</text>
+<rect class="boxS" x="655" y="250" width="240" height="64" rx="8"/>
+<text x="775" y="274" class="s2" text-anchor="middle">Xtensa 2 nhân 240 MHz</text>
+<text x="775" y="292" class="s" text-anchor="middle">520 KB SRAM · 4 MB flash</text>
+<text x="775" y="307" class="s" text-anchor="middle">Wi-Fi + Bluetooth</text>
+<rect class="boxS" x="655" y="326" width="240" height="50" rx="8"/>
+<text x="775" y="348" class="s2" text-anchor="middle">Ảnh JPEG / RGB565 trong flash</text>
+<text x="775" y="365" class="s" text-anchor="middle">hiện qua SPI 40–80 MHz + DMA</text>
+<rect class="boxS" x="655" y="388" width="240" height="50" rx="8"/>
+<text x="775" y="410" class="s2" text-anchor="middle">Không có USB tích hợp</text>
+<text x="775" y="427" class="s" text-anchor="middle">→ nạp code qua CH340C (UART0)</text>
+<rect class="boxS" x="655" y="450" width="240" height="50" rx="8"/>
+<text x="775" y="472" class="s2" text-anchor="middle">Light sleep khi chờ nút</text>
+<text x="775" y="489" class="s" text-anchor="middle">deep sleep ~10 µA (BTN2 đánh thức)</text>
+<text x="775" y="530" class="s" text-anchor="middle">Không dùng: IO6–11 (flash),</text>
+<text x="775" y="546" class="s" text-anchor="middle">IO2, IO12, IO15 (strapping)</text>
+<rect class="box" x="1030" y="150" width="270" height="260" rx="12"/>
+<text x="1165" y="180" class="t" text-anchor="middle">Màn ER-TFT022-1</text>
+<text x="1165" y="198" class="s" text-anchor="middle">2.2&quot; · 240×320 · ILI9341</text>
+<text x="1165" y="214" class="s" text-anchor="middle">FPC 50 pin 0.5 mm</text>
+<rect x="1095" y="228" width="140" height="110" rx="4" fill="#1f2937"/>
+<text x="1165" y="288" class="gram" text-anchor="middle">GRAM giữ ảnh khi ngủ</text>
+<text x="1165" y="360" class="s" text-anchor="middle">IM3..0 = 1110 (SPI 4 dây)</text>
+<text x="1165" y="378" class="s" text-anchor="middle">RD → 3V3 · DB, RGB → GND</text>
+<rect class="box" x="1030" y="470" width="270" height="100" rx="10"/>
+<text x="1165.0" y="496" class="t" text-anchor="middle">Đèn nền</text>
+<text x="1165.0" y="514" class="s" text-anchor="middle">Q5 AO3400 (low-side PWM)</text>
+<text x="1165.0" y="530" class="s" text-anchor="middle">3 × R 68 Ω (mỗi LEDK)</text>
+<text x="1165.0" y="546" class="s" text-anchor="middle">LEDA ← VSYS</text>
+<rect class="box" x="630" y="640" width="290" height="80" rx="10"/>
+<text x="775.0" y="666" class="t" text-anchor="middle">Nút nhấn</text>
+<text x="775.0" y="684" class="s" text-anchor="middle">BTN1 IO32 · BTN2 IO33 · BTN3 IO25</text>
+<text x="775.0" y="700" class="s" text-anchor="middle">BOOT (IO0) · RESET (EN)</text>
+<path class="d" d="M260 70 L328 70" marker-end="url(#aD)"/>
+<text x="268" y="63" class="lbl ld" text-anchor="start">D+ / D−</text>
+<path class="p" d="M260 100 L328 100" marker-end="url(#aP)"/>
+<text x="272" y="114" class="lbl lp" text-anchor="start">VBUS</text>
+<path class="c" d="M560 80 L628 80" marker-end="url(#aC)"/>
+<text x="566" y="73" class="lbl lc" text-anchor="start">DTR/RTS</text>
+<path class="c" d="M745 120 L745 198" marker-end="url(#aC)"/>
+<text x="752" y="165" class="lbl lc" text-anchor="start">EN · IO0</text>
+<path class="d" d="M445 120 L445 160 L600 160 L600 250 L628 250" marker-end="url(#aD)"/>
+<text x="455" y="153" class="lbl ld" text-anchor="start">UART0: IO1 / IO3</text>
+<path class="p" d="M145 120 L145 198" marker-end="url(#aP)"/>
+<text x="152" y="165" class="lbl lp" text-anchor="start">VBUS</text>
+<path class="p" d="M145 290 L145 348" marker-end="url(#aP)"/>
+<text x="152" y="325" class="lbl lp" text-anchor="start">BAT+</text>
+<path class="p" d="M290 100 L290 375 L328 375" marker-end="url(#aP)"/>
+<text x="296" y="250" class="lbl lp" text-anchor="start">VBUS</text>
+<path class="p" d="M260 415 L328 415" marker-end="url(#aP)"/>
+<text x="270" y="409" class="lbl lp" text-anchor="start">VBAT</text>
+<path class="p" d="M445 440 L445 498" marker-end="url(#aP)"/>
+<text x="452" y="475" class="lbl lp" text-anchor="start">VSYS</text>
+<path class="p" d="M560 520 L628 520" marker-end="url(#aP)"/>
+<text x="564" y="513" class="lbl lp" text-anchor="start">3V3</text>
+<path class="p" d="M145 440 L145 498" marker-end="url(#aP)"/>
+<text x="152" y="475" class="lbl lp" text-anchor="start">VBAT</text>
+<path class="c" d="M145 610 L145 650 L600 650 L600 470 L628 470" marker-end="url(#aC)"/>
+<text x="160" y="644" class="lbl lc" text-anchor="start">ADC IO34/IO39 · IO35/IO36</text>
+<path class="p" d="M445 590 L445 740 L1012 740 L1012 190 L1028 190" marker-end="url(#aP)"/>
+<text x="760" y="734" class="lbl lp" text-anchor="start">3V3 → VCI / VDDI</text>
+<path class="d" d="M920 245 L1028 245" marker-end="url(#aD)"/>
+<text x="926" y="239" class="lbl ld" text-anchor="start">SCK IO18</text>
+<path class="d" d="M920 275 L1028 275" marker-end="url(#aD)"/>
+<text x="926" y="269" class="lbl ld" text-anchor="start">MOSI IO23</text>
+<path class="d" d="M920 305 L1028 305" marker-end="url(#aD)"/>
+<text x="926" y="299" class="lbl ld" text-anchor="start">CS IO5</text>
+<path class="c" d="M920 335 L1028 335" marker-end="url(#aC)"/>
+<text x="926" y="329" class="lbl lc" text-anchor="start">D/CX IO21</text>
+<path class="c" d="M920 365 L1028 365" marker-end="url(#aC)"/>
+<text x="926" y="359" class="lbl lc" text-anchor="start">RST IO22</text>
+<path class="c" d="M920 520 L1028 520" marker-end="url(#aC)"/>
+<text x="930" y="513" class="lbl lc" text-anchor="start">PWM IO4</text>
+<path class="b" d="M1165 470 L1165 412" marker-end="url(#aB)"/>
+<text x="1172" y="446" class="lbl lb" text-anchor="start">LEDK1–3</text>
+<path class="b" d="M560 395 L590 395 L590 600 L1000 600 L1000 545 L1028 545" marker-end="url(#aB)"/>
+<text x="860" y="594" class="lbl lb" text-anchor="start">VSYS → LEDA</text>
+<path class="c" d="M775 640 L775 582" marker-end="url(#aC)"/></svg>
+  <div class="warn">⚠ <b>Điện áp VDDI:</b> datasheet ER-TFT022-1 ghi VDDI tối đa 3.0 V. Thiết kế cấp 3.3 V trực tiếp để tối ưu chi phí; IC ILI9341 thường chịu được, nhưng cần chạy thử nghiệm dài trước khi sản xuất. Phương án an toàn hơn: LDO 2.8 V riêng + 74LVC245.</div>
+  <div class="warn">📡 <b>Anten:</b> phần anten của module phải nhô ra mép PCB hoặc có vùng trống (không đồng, không linh kiện) bên dưới và hai bên, kể cả lớp dưới.</div>
+</section>
+<div class="grid">
+<section class="card">
+  <h2>Gán chân ESP32-WROOM-32</h2>
+  <table><tr><th>GPIO</th><th>Chân module</th><th>Chức năng</th><th>Nối tới</th></tr><tr><td>IO18</td><td>30</td><td>SPI SCK (VSPI, IO MUX)</td><td>FPC 37 · D/CX(SCL)</td></tr><tr><td>IO23</td><td>37</td><td>SPI MOSI (VSPI, IO MUX)</td><td>FPC 34 · SDI</td></tr><tr><td>IO5</td><td>29</td><td>SPI CS (VSPI, IO MUX)</td><td>FPC 38 · CSX</td></tr><tr><td>IO21</td><td>33</td><td>Lệnh / dữ liệu</td><td>FPC 36 · WRX(D/CX)</td></tr><tr><td>IO22</td><td>36</td><td>Reset màn</td><td>FPC 10 · RESET</td></tr><tr><td>IO4</td><td>26</td><td>PWM đèn nền</td><td>Gate Q5 AO3400</td></tr><tr><td>IO32</td><td>8</td><td>Nút 1</td><td>SW2 → GND</td></tr><tr><td>IO33</td><td>9</td><td>Nút 2 (đánh thức deep sleep)</td><td>SW3 → GND</td></tr><tr><td>IO25</td><td>10</td><td>Nút 3</td><td>SW4 → GND</td></tr><tr><td>IO34</td><td>6</td><td>Đo điện áp pin (ADC1)</td><td>Cầu chia 470k/470k</td></tr><tr><td>IO39</td><td>5</td><td>Phát hiện USB (ADC1)</td><td>Cầu chia 100k/100k từ VBUS</td></tr><tr><td>IO35</td><td>7</td><td>Đang sạc</td><td>TP4056 CHRG qua D4 BAT54 (R14 100k kéo lên), LED đỏ D2</td></tr><tr><td>IO36</td><td>4</td><td>Đã sạc đầy</td><td>TP4056 STDBY qua D5 BAT54 (R21 100k kéo lên), LED xanh D3</td></tr><tr><td>IO1 / IO3</td><td>35 / 34</td><td>UART0 TX / RX</td><td>CH340C RXD / TXD</td></tr><tr><td>IO0</td><td>25</td><td>BOOT</td><td>Nút BOOT + mạch tự reset</td></tr><tr><td>EN</td><td>3</td><td>Reset chip</td><td>Nút RESET + RC 10k/1µF + mạch tự reset</td></tr></table>
+  <p class="note">Không dùng IO6–IO11 (nối flash), tránh IO2, IO12, IO15 (strapping). IO34–39 chỉ là chân vào, không có pull-up nội.</p>
+</section>
+<section class="card">
+  <h2>Thời gian dùng với pin 800 mAh</h2>
+  <table><tr><th>Chế độ</th><th class=num>Dòng ước tính</th><th class=num>Thời gian</th></tr><tr><td>Sáng liên tục, đèn nền 100%, ESP chạy</td><td class=num>~85 mA</td><td class=num>~8 giờ</td></tr><tr><td>Sáng liên tục, đèn nền 40%, ESP light sleep</td><td class=num>~25 mA</td><td class=num>~1 ngày</td></tr><tr><td><b>Bấm mới sáng, ~30 phút/ngày, còn lại deep sleep</b></td><td class=num>~22 mAh/ngày</td><td class=num><b>~4 tuần</b></td></tr><tr><td>Chỉ deep sleep</td><td class=num>~40 µA</td><td class=num>nhiều tháng</td></tr><tr><td>SW1 tắt (chỉ còn cầu chia)</td><td class=num>~5 µA</td><td class=num>pin tự xả trước</td></tr></table>
+  <p class="note">Tính trên ~680 mAh dùng được (trừ ~15% hao hụt). Đèn nền lấy từ VSYS nên tối dần khi pin yếu. Sạc 400 mA, đầy từ cạn khoảng 2.3 giờ. Số liệu là ước tính từ thông số điển hình; cần đo lại trên board thật.</p>
+</section>
+<section class="card">
+  <h2>Ngân sách dòng</h2>
+  <table><tr><th>Khối</th><th class=num>Dòng</th></tr><tr><td>Đèn nền 100% (pin 3.7–4.2 V, 3 × 68 Ω)</td><td class=num>~35–50 mA</td></tr><tr><td>Đèn nền PWM 40%</td><td class=num>~15–20 mA</td></tr><tr><td>Logic ILI9341</td><td class=num>~3–5 mA</td></tr><tr><td>ESP32 chạy 160 MHz, tắt Wi-Fi</td><td class=num>~30–40 mA</td></tr><tr><td>ESP32 light sleep (chờ nút, ảnh vẫn hiện)</td><td class=num>~0.8 mA</td></tr><tr><td>ESP32 deep sleep</td><td class=num>~10 µA</td></tr><tr><td>LDO RT9013 (dòng tĩnh) + cầu chia</td><td class=num>~30 µA</td></tr><tr><td>CH340C + XC6206 khi chạy pin</td><td class=num>0 (không có điện)</td></tr><tr><td>Wi-Fi phát (đỉnh, khi cập nhật ảnh)</td><td class=num>tới ~500 mA</td></tr></table>
+</section>
+<section class="card">
+  <h2>BOM</h2>
+  <table><tr><th>Ký hiệu</th><th class=num>SL</th><th>Linh kiện</th><th>Vỏ</th></tr><tr><td><b>U1</b></td><td class=num>1</td><td>ESP32-WROOM-32E-N4</td><td>Module SMD 18×25.5</td></tr><tr><td><b>U2</b></td><td class=num>1</td><td>TP4056</td><td>ESOP-8 (có đế tản nhiệt)</td></tr><tr><td><b>U3</b></td><td class=num>1</td><td>CH340C</td><td>SOP-16</td></tr><tr><td><b>U4</b></td><td class=num>1</td><td>XC6206P332MR</td><td>SOT-23</td></tr><tr><td><b>U5</b></td><td class=num>1</td><td>RT9013-33GB</td><td>SOT-23-5</td></tr><tr><td><b>Q2, Q3</b></td><td class=num>2</td><td>MMBT3904</td><td>SOT-23</td></tr><tr><td><b>Q4</b></td><td class=num>1</td><td>AO3401A</td><td>SOT-23</td></tr><tr><td><b>Q5</b></td><td class=num>1</td><td>AO3400A</td><td>SOT-23</td></tr><tr><td><b>D1</b></td><td class=num>1</td><td>SS14</td><td>SMA (DO-214AC)</td></tr><tr><td><b>D2</b></td><td class=num>1</td><td>LED đỏ</td><td>0603</td></tr><tr><td><b>D3</b></td><td class=num>1</td><td>LED xanh lá</td><td>0603</td></tr><tr><td><b>D4, D5</b></td><td class=num>2</td><td>BAT54WS</td><td>SOD-323</td></tr><tr><td><b>J1</b></td><td class=num>1</td><td>USB-C 16P receptacle</td><td>SMD + chân giữ</td></tr><tr><td><b>J2</b></td><td class=num>1</td><td>FPC 50P 0.5 mm ZIF</td><td>SMD, tiếp xúc trên</td></tr><tr><td><b>J3</b></td><td class=num>1</td><td>JST-PH 2.0 2P</td><td>SMD/THT</td></tr><tr><td><b>BT1</b></td><td class=num>1</td><td>LiPo 3.7 V 800 mAh 603040</td><td>6×30×40 mm</td></tr><tr><td><b>SW1</b></td><td class=num>1</td><td>Công tắc gạt SPDT nhỏ</td><td>SMD (MSK-12C02 hoặc tương đương)</td></tr><tr><td><b>SW2–SW6</b></td><td class=num>5</td><td>Nút tact</td><td>6×6 mm hoặc 3×4 mm SMD</td></tr><tr><td><b>R1, R2</b></td><td class=num>2</td><td>5.1 kΩ 1%</td><td>0603</td></tr><tr><td><b>R3</b></td><td class=num>1</td><td>470 Ω</td><td>0603</td></tr><tr><td><b>R4, R22, R23</b></td><td class=num>3</td><td>1 kΩ</td><td>0603</td></tr><tr><td><b>R5, R6, R20</b></td><td class=num>3</td><td>10 kΩ</td><td>0603</td></tr><tr><td><b>R7</b></td><td class=num>1</td><td>3.0 kΩ 1%</td><td>0603</td></tr><tr><td><b>R8, R9, R12, R13, R14, R19, R21</b></td><td class=num>7</td><td>100 kΩ</td><td>0603</td></tr><tr><td><b>R10, R11</b></td><td class=num>2</td><td>470 kΩ 1%</td><td>0603</td></tr><tr><td><b>R15, R16, R17</b></td><td class=num>3</td><td>68 Ω</td><td>0603</td></tr><tr><td><b>R18</b></td><td class=num>1</td><td>100 Ω</td><td>0603</td></tr><tr><td><b>C1, C2, C10</b></td><td class=num>3</td><td>1 µF 16 V X5R</td><td>0603</td></tr><tr><td><b>C4, C5, C6, C7, C13</b></td><td class=num>5</td><td>10 µF 10 V X5R</td><td>0805</td></tr><tr><td><b>C8, C11</b></td><td class=num>2</td><td>22 µF 10 V X5R</td><td>0805</td></tr><tr><td><b>C9, C12, C14, C15</b></td><td class=num>4</td><td>100 nF 16 V X7R</td><td>0402/0603</td></tr></table>
+  <p class="note">Schematic đầy đủ: <code>Docs/Souvenir_Schematic.pdf</code> (A3, 5 trang).</p>
+</section>
+</div>
+</div>
+
+</main>
+<script>
+document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.tab').forEach(t=>t.hidden=(t.id!==b.dataset.t));
+  if(location.hash!=='#'+b.dataset.t) history.replaceState(null,'','#'+b.dataset.t);
+});
+if(location.hash){const b=document.querySelector('.tb[data-t="'+location.hash.slice(1)+'"]'); if(b) b.click();}
+</script>
+</body>
+</html>

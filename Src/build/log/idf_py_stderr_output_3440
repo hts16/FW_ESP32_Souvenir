@@ -1,0 +1,1 @@
+Command: C:\Users\HTSang\.espressif\python_env\idf6.0_py3.11_env\Scripts\python.exe -m esptool -p COM19 -b 115200 --before default-reset --after hard-reset --chip esp32 erase-flash

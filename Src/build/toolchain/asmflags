@@ -1,0 +1,6 @@
+-Wno-frame-address
+-mlongcalls
+-fno-builtin-memcpy
+-fno-builtin-memset
+-fno-builtin-bzero
+"-specs=D:/ESP32_ws/FW_ESP32_Souvenir/Src/build/specs/picolibc.specs"
