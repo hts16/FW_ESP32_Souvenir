@@ -4,6 +4,8 @@ Board lưu niệm: **ESP32-WROOM-32**, màn ER-TFT022-1 (2.2", 240x320 dọc, IL
 3 nút, LED xanh dương, pin LiPo 800 mAh sạc TP4056 qua Micro-USB, LDO RT9013-33.
 Giao diện và các ứng dụng chuyển từ project `FW_ESP32_ILI9341`, bỏ cảm ứng, MPU6050, xoay màn, Draw và 3D Cube.
 
+> Ảnh giao diện, cách dùng và phần cứng: xem [README chính](../README.md). File này ghi chi tiết kỹ thuật của firmware.
+
 ## Cấu trúc thư mục
 
 ```
